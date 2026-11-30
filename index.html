@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Craftory Cards | Royal Bespoke Invitations & Luxury Cards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="top-bar sans">
+    &#10022; Craftory Cards Royal Boutique &bull; Bespoke Printed &amp; Digital Invitations &bull; @craftorycards &#10022;
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="crest">&#9819;</div>
+        <div>
+          <span class="brand-title">Craftory Cards</span>
+          <span class="brand-sub sans">Royal Bespoke Studio</span>
+        </div>
+      </a>
+      <div class="nav-btns sans">
+        <button class="btn-outline" onclick="openOwnerModal()">+ Add More Cards</button>
+        <a href="https://www.instagram.com/craftorycards" target="_blank" rel="noopener" class="btn-royal">
+          Instagram DM
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="crown-divider">&#10022; &#9819; &#10022;</div>
+    <h1>Royal Craftsmanship for Your <em>Most Cherished Moments</em></h1>
+    <p class="sans">
+      Explore our real handcrafted Nikah scrolls, ribbon-tied wedding sleeves, Aqiqah &amp; baby announcements, engagement e-invites, and custom housewarming cards. Tap any card to view full size or order directly on Instagram.
+    </p>
+    <div class="hero-actions sans">
+      <a href="#catalog" class="btn-royal">Explore Our Creations</a>
+      <button class="btn-outline" onclick="openCustomOrder()">Request a Custom Royal Design</button>
+    </div>
+  </section>
+
+  <!-- Search & Category Filter -->
+  <div class="toolbar sans" id="catalog">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search Nikah scrolls, engagement invites, baby cards, housewarming..." oninput="renderCatalog()" />
+    </div>
+    <div class="pills" id="categoryPills"></div>
+  </div>
+
+  <!-- Real Portfolio Cards Grid -->
+  <main class="catalog" id="catalogGrid"></main>
+
+  <footer>
+    <p class="sans">&copy; <span id="year"></span> Craftory Cards &bull; Handcrafted Luxury &amp; Bespoke Digital Invitations &bull; <a href="https://www.instagram.com/craftorycards" target="_blank" rel="noopener">@craftorycards</a></p>
+  </footer>
+
+  <!-- Full Image Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="modal" style="max-width: 620px; text-align:center;" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="document.getElementById('lightboxModal').classList.remove('open')">&times;</button>
+      <img id="lightboxImage" class="lightbox-img" src="" alt="Card Preview" />
+      <h3 id="lightboxTitle" style="color:var(--gold-bright); font-size:21px; margin-bottom:6px;"></h3>
+      <p id="lightboxDesc" class="sans" style="color:var(--muted); font-size:13.5px; margin-bottom:16px;"></p>
+      <button id="lightboxOrderBtn" class="btn-royal sans" style="width:100%;">Customize &amp; Order on Instagram</button>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+      <h2 id="modalTitle" style="color:var(--gold); font-size:23px; margin-bottom:4px;">Royal Card</h2>
+      <div id="modalPrice" class="sans" style="color:var(--gold-bright); font-weight:700; margin-bottom:16px;">Custom Quote</div>
+
+      <div class="form-group sans">
+        <label>Your Name</label>
+        <input type="text" id="custName" placeholder="Enter your full name" />
+      </div>
+      <div class="form-group sans">
+        <label>Format / Quantity</label>
+        <select id="custFormat">
+          <option value="Digital E-Invite (PDF / Image / Video)">Digital E-Invite (WhatsApp &amp; Instagram Ready)</option>
+          <option value="Printed Luxury Cards (50 Cards)">Printed Luxury Cards (50 Cards)</option>
+          <option value="Printed Luxury Cards (100 Cards)">Printed Luxury Cards (100 Cards)</option>
+          <option value="Printed Luxury Cards (200+ Cards)">Printed Luxury Cards (200+ Cards)</option>
+          <option value="Single Keepsake / Custom Order">Single Keepsake / Custom Order</option>
+        </select>
+      </div>
+      <div class="form-group sans">
+        <label>Event Details (Names, Date, Venue, Color Theme)</label>
+        <textarea id="custNote" rows="3" placeholder="Share names, event date, venue, or custom changes you want..."></textarea>
+      </div>
+
+      <div class="dm-notice sans">
+        <strong>1-Tap Instagram Ordering:</strong> Your order details copy automatically and <strong>@craftorycards</strong> opens on Instagram so you can paste &amp; send!
+      </div>
+
+      <button class="btn-royal sans" style="width:100%;" onclick="submitOrder()">
+        Copy Order &amp; Open Instagram DM
+      </button>
+    </div>
+  </div>
+
+  <!-- Owner Add More Cards Modal -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeOwnerModal()">&times;</button>
+      <h2 style="color:var(--gold); font-size:23px; margin-bottom:4px;">Add New Card to Catalog</h2>
+      <p class="sans" style="color:var(--muted); font-size:13px; margin-bottom:16px;">Upload a photo from your device or paste an image link to add another design.</p>
+
+      <div class="form-group sans">
+        <label>Select Card Photo From Device</label>
+        <input type="file" id="newFileInput" accept="image/*" />
+      </div>
+      <div class="form-group sans">
+        <label>Card Title</label>
+        <input type="text" id="newTitle" placeholder="e.g., Royal Emerald Gold Foil Wedding Invite" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group sans">
+          <label>Category</label>
+          <input type="text" id="newCat" placeholder="Nikah & Wedding" />
+        </div>
+        <div class="form-group sans">
+          <label>Price / Label</label>
+          <input type="text" id="newPrice" placeholder="e.g., ₹499 or Custom Quote" />
+        </div>
+      </div>
+      <div class="form-group sans">
+        <label>Description</label>
+        <textarea id="newDesc" rows="2" placeholder="Describe paper, ribbon, calligraphy, or digital features..."></textarea>
+      </div>
+
+      <button class="btn-royal sans" style="width:100%; margin-bottom:10px;" onclick="addNewCard()">
+        + Add Card Now
+      </button>
+      <button class="btn-outline sans" style="width:100%;" onclick="resetCatalog()">
+        Restore Original 9 Portfolio Cards
+      </button>
+    </div>
+  </div>
+
+  <div class="toast sans" id="toast">Order copied! Paste it in @craftorycards Instagram DM.</div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
